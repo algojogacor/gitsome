@@ -801,7 +801,19 @@ class GitHub(object):
             url = ('http://github-trends.ryotarai.info/rss/github_trends_' +
                    language + '_')
             url += period + '.rss'
-            items = self.trend_parser.parse(url)
+            try:
+                items = self.trend_parser.parse(url)
+            except Exception:
+                click.secho(
+                    'Error: Unable to fetch trending data. '
+                    'Check your network connection.',
+                    fg=self.config.clr_error)
+                return
+            if not items or not items.entries:
+                click.secho(
+                    'No trending data found.',
+                    fg=self.config.clr_message)
+                return
             self.table.build_table_setup_trending(
                 items.entries,
                 self.formatter.format_trending_entry,

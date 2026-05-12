@@ -584,8 +584,11 @@ class Formatter(object):
         :return: The formattted trending entry.
         """
         trending_entry = view_entry.item
-        item_parts = trending_entry.title.split(' ')
-        title = item_parts[0]
+        try:
+            item_parts = trending_entry.title.split(' ')
+            title = item_parts[0]
+        except (AttributeError, IndexError):
+            title = '(Unknown)'
         item = self.format_index_title(view_entry.index, title)
 
         try:

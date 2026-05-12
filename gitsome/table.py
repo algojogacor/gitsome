@@ -202,7 +202,11 @@ class Table(object):
         """
         view_entries = []
         for item in items:
-            url = 'https://github.com/' + '/'.join(item['link'].split('/')[-2:])
+            try:
+                link = item['link']
+                url = 'https://github.com/' + '/'.join(link.split('/')[-2:])
+            except (KeyError, IndexError, AttributeError):
+                url = 'https://github.com'
             view_entries.append(ViewEntry(item=item, url=url))
         self.build_table(view_entries,
                          limit=sys.maxsize,
